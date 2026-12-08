@@ -1,0 +1,21 @@
+{
+	"name": "@project/contract",
+	"version": "0.0.0",
+	"private": true,
+	"description": "This project's contracts: limits and Zod schemas shared by the api and every TypeScript client. Other languages get them from the api's /openapi.json.",
+	"license": "UNLICENSED",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@zfs/tsconfig": "workspace:*",
+		"typescript": "^7.0.2"
+	}
+}

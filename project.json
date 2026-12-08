@@ -1,0 +1,9 @@
+{
+	"prefix": "zfs",
+	"title": "Zetta Flow Studio",
+	"devDomain": "zettaflow.studio.localhost",
+	"prodDomain": "zettaflow.studio",
+	"portBase": 30000,
+	"database": "zettaflowstudio",
+	"postgresMajor": 19
+}
