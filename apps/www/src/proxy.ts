@@ -1,3 +1,6 @@
-import { type NextRequest, NextResponse } from "next/server";
-
-export const proxy = (request: NextRequest) => NextResponse.next();
+import { cookieName, routing } from "@project/i18n";
+import { createLocaleProxy } from "@zfs/i18n-next";
+export const proxy = createLocaleProxy(routing, cookieName);
+export const config = {
+	matcher: ["/((?!_api_(?:/|$)|_next(?:/|$)|.*\\.[^/]+$).*)"],
+};

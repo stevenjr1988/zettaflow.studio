@@ -1,4 +1,4 @@
-# Zetta Flow Studio
+# Zettaflow Studio
 
 The **zfs skeleton**, the starting point for new projects: a pnpm + Turborepo
 monorepo with a Hono api (the product every client talks to), a Next.js www

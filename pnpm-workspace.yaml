@@ -4,6 +4,8 @@ packages:
 
 allowBuilds:
   esbuild: true
+  "@parcel/watcher": false
+  "@swc/core": false
 
 # Supply-chain guard: never install a version published less than a day ago
 # (hijacked releases are usually caught and pulled within hours). Strict: pnpm

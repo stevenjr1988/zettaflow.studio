@@ -25,7 +25,11 @@
 		"server-only": "^0.0.1",
 		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^4.1.0",
-		"zod": "^4.6.7"
+		"zod": "^4.6.7",
+		"@project/i18n": "workspace:*",
+		"@zfs/i18n-next": "workspace:*",
+		"next-intl": "^4.0.0",
+		"@zfs/i18n-react": "workspace:*"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "^4.3.5",

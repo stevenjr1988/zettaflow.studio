@@ -1,9 +1,28 @@
 {
 	"prefix": "zfs",
-	"title": "Zetta Flow Studio",
+	"title": "Zettaflow Studio",
 	"devDomain": "zettaflow.studio.localhost",
 	"prodDomain": "zettaflow.studio",
-	"portBase": 30000,
+	"portBase": 30010,
 	"database": "zettaflowstudio",
-	"postgresMajor": 19
+	"postgresMajor": 19,
+	"i18n": {
+		"defaultLocale": "en-US",
+		"locales": [
+			{ 
+				"id": "en-US",
+				"prefix": "en"
+			},
+			{
+				"id": "zh-Hans-CN",
+				"prefix": "zh",
+				"aliases": ["zh-cn", "zh-hans"],
+				"display": "zh-Hans"
+			},
+			{
+				"id": "he-IL",
+				"prefix": "he"
+			}
+		]
+	}
 }
