@@ -111,6 +111,24 @@ export const createLocales = (
 			explicit: Boolean(explicit),
 		};
 	};
-	return { locales, fallback, find, split, href, resolve };
+	// Bare English routes use the internal ID. Explicit /en links must stay explicit
+	// even when the visitor has a different language saved.
+	const localizeHref = (url: string, segment: string, override?: string) => {
+		const end = url.search(/[?#]/);
+		const pathname = end < 0 ? url : url.slice(0, end);
+		const { explicit, path } = split(pathname);
+		const locale = override ? find(override) : (explicit ?? find(segment));
+		if (!locale) {
+			throw new Error(`Unknown locale: ${override ?? segment}`);
+		}
+		return (
+			href(
+				path,
+				locale,
+				Boolean(override || explicit || segment === fallback.prefix),
+			) + url.slice(pathname.length)
+		);
+	};
+	return { locales, fallback, find, split, href, resolve, localizeHref };
 };
 export type Locales = ReturnType<typeof createLocales>;

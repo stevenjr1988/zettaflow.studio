@@ -3,3 +3,4 @@
 // The skeleton's own contracts (health) are in @zfs/contract.
 export * from "./example";
 export * from "./limits";
+export * from "./pages";

@@ -15,6 +15,7 @@ export type LanguageSelectorProps = {
 	current: Locale;
 	languageLabel: string;
 	currentLabel: string;
+	homeInstead?: { localeIds: readonly string[]; label: string };
 	languageIcon: ReactNode;
 	selectedIcon: ReactNode;
 	onSelect: (id: string) => void;
@@ -24,6 +25,7 @@ export const LanguageSelector = ({
 	current,
 	languageLabel,
 	currentLabel,
+	homeInstead,
 	languageIcon,
 	selectedIcon,
 	onSelect,
@@ -42,12 +44,6 @@ export const LanguageSelector = ({
 				offset={8}
 				className="w-60 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-uswds-gray-50 bg-uswds-gray-90 p-1.5 text-white shadow-xl"
 			>
-				<div
-					aria-hidden="true"
-					className="px-3 py-1 text-sm font-medium text-uswds-gray-20"
-				>
-					{languageLabel}
-				</div>
 				<Menu aria-label={languageLabel} className="outline-none">
 					{locales.map(({ id, label, dir }) => {
 						const active = id === current.id;
@@ -60,9 +56,12 @@ export const LanguageSelector = ({
 								onAction={() => onSelect(id)}
 								className="flex min-h-8 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-1 font-medium data-focus-visible:outline-solid data-active:bg-uswds-mint-cool-80 data-active:text-uswds-mint-cool-10 data-hovered:bg-uswds-gray-70 data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-uswds-mint-cool-20 forced-colors:data-focus-visible:outline-[Highlight]"
 							>
-								<span lang={id} dir={dir} className="wrap-anywhere">
+								<span className="wrap-anywhere" lang={id} dir={dir}>
 									{label}
 								</span>
+								{homeInstead?.localeIds.includes(id) && (
+									<span className="sr-only">{homeInstead.label}</span>
+								)}
 								{active && <span className="sr-only">{currentLabel}</span>}
 								{active && selectedIcon}
 							</MenuItem>

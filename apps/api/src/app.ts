@@ -4,6 +4,7 @@ import { type ApiHealth, ApiHealthSchema } from "@zfs/contract";
 import { sql } from "drizzle-orm";
 import project from "../../../project.json" with { type: "json" };
 import type { Database } from "./db";
+import { wwwV1 } from "./routes/www/v1";
 
 const healthRoute = createRoute({
 	method: "get",
@@ -20,6 +21,7 @@ const healthRoute = createRoute({
 
 export function createApp({ database }: { database: Database | null }) {
 	const app = new OpenAPIHono();
+	app.route("/www/v1", wwwV1);
 
 	app.openapi(healthRoute, async (c) => {
 		let db: ApiHealth["database"] = "not-configured";

@@ -1,9 +1,10 @@
 {
 	"skip": "跳至主要内容",
-	"about": "关于我们",
 	"language": "语言",
 	"home": "首页",
+	"homeInstead": "暂无翻译 · 前往首页",
 	"missing": "找不到页面",
+	"translationMissing": "此页面暂无简体中文翻译。请选择其他语言。",
 	"error": "出了点问题",
 	"retry": "重试",
 	"loading": "加载中...",

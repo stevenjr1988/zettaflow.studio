@@ -3,6 +3,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 import project from "../../project.json" with { type: "json" };
 
 const config: NextConfig = {
+	// Resolve the CMS title before committing the destination page.
+	htmlLimitedBots: /.*/,
+	// Bare paths are rewritten by the locale proxy. Guessing the first slug is
+	// a locale can cause a second Flight request to correct the route tree.
+	experimental: { optimisticRouting: false },
 	// Workspace packages ship TypeScript source.
 	transpilePackages: [
 		"@project/contract",

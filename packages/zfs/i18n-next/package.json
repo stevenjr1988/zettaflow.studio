@@ -5,7 +5,8 @@
 	"license": "UNLICENSED",
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./navigation": "./src/navigation.tsx"
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit"
@@ -15,10 +16,13 @@
 	},
 	"devDependencies": {
 		"@zfs/tsconfig": "workspace:*",
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"@types/react": "^19.3.0"
 	},
 	"peerDependencies": {
 		"next": "^16",
-		"next-intl": "^4"
+		"next-intl": "^4",
+		"react": "^19",
+		"react-aria-components": "^1.23.0"
 	}
 }

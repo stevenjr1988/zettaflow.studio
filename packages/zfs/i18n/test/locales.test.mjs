@@ -2,6 +2,23 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createLocales } from "../src/index.ts";
 
+test("links preserve the active prefix without a cookie redirect", () => {
+	const { localizeHref } = createLocales(
+		[
+			{ id: "en-US", prefix: "en" },
+			{ id: "he-IL", prefix: "he" },
+			{ id: "zh-Hans-CN", prefix: "zh", aliases: ["zh-hans"] },
+		],
+		"en-US",
+	);
+	assert.equal(localizeHref("/", "he"), "/he");
+	assert.equal(localizeHref("/about", "en-US"), "/about");
+	assert.equal(localizeHref("/about", "en"), "/en/about");
+	assert.equal(localizeHref("/?a=1#main", "zh"), "/zh?a=1#main");
+	assert.equal(localizeHref("/zh-hans/about", "he"), "/zh/about");
+	assert.equal(localizeHref("/about", "zh", "en-US"), "/en/about");
+});
+
 test("native names, scripts, and explicit overrides", () => {
 	const { locales } = createLocales(
 		[

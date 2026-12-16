@@ -9,7 +9,7 @@
 	"i18n": {
 		"defaultLocale": "en-US",
 		"locales": [
-			{ 
+			{
 				"id": "en-US",
 				"prefix": "en"
 			},

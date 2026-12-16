@@ -412,7 +412,16 @@ importers:
       next-intl:
         specifier: ^4
         version: 4.17.3(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.6(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19
+        version: 19.3.1
+      react-aria-components:
+        specifier: ^1.23.0
+        version: 1.23.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
       '@zfs/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
