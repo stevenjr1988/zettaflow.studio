@@ -13,6 +13,7 @@ const getNavigation = createRoute({
 	summary: "List public header links in display order",
 	request: { query: NavigationQuerySchema },
 	responses: {
+		304: { description: "If-None-Match matches the current ETag" },
 		200: {
 			description: "Localized navigation",
 			content: { "application/json": { schema: NavigationSchema } },

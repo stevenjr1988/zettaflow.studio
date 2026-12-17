@@ -18,11 +18,3 @@ export const ApiHealthSchema = z
 	.meta({ id: "Health" });
 
 export type ApiHealth = z.infer<typeof ApiHealthSchema>;
-
-/** The Next.js app itself (its own server, not the api behind /_api_/*). */
-export const WwwHealthSchema = z.object({
-	service: z.literal("www"),
-	...base,
-});
-
-export type WwwHealth = z.infer<typeof WwwHealthSchema>;

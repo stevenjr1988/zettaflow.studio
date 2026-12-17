@@ -15,7 +15,6 @@ export type LanguageSelectorProps = {
 	current: Locale;
 	languageLabel: string;
 	currentLabel: string;
-	homeInstead?: { localeIds: readonly string[]; label: string };
 	languageIcon: ReactNode;
 	selectedIcon: ReactNode;
 	onSelect: (id: string) => void;
@@ -25,11 +24,14 @@ export const LanguageSelector = ({
 	current,
 	languageLabel,
 	currentLabel,
-	homeInstead,
 	languageIcon,
 	selectedIcon,
 	onSelect,
 }: LanguageSelectorProps) => {
+	if (locales.length < 2) {
+		return null;
+	}
+
 	return (
 		<MenuTrigger>
 			<Button className="data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-uswds-blue-40v outline-offset-2 forced-colors:outline-[Highlight] inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-uswds-gray-40 bg-uswds-gray-90 px-3 py-1 text-sm font-medium text-white data-hovered:bg-uswds-gray-70 data-pressed:border-uswds-mint-cool-20">
@@ -59,9 +61,6 @@ export const LanguageSelector = ({
 								<span className="wrap-anywhere" lang={id} dir={dir}>
 									{label}
 								</span>
-								{homeInstead?.localeIds.includes(id) && (
-									<span className="sr-only">{homeInstead.label}</span>
-								)}
 								{active && <span className="sr-only">{currentLabel}</span>}
 								{active && selectedIcon}
 							</MenuItem>

@@ -16,6 +16,7 @@ const resolvePage = createRoute({
 	summary: "Resolve a public page by path and locale",
 	request: { query: PageQuerySchema },
 	responses: {
+		304: { description: "If-None-Match matches the current ETag" },
 		200: {
 			description: "Localized page",
 			content: { "application/json": { schema: PageContentSchema } },
@@ -39,6 +40,7 @@ pageRoutes.openapi(
 		tags: ["www"],
 		summary: "List published paths and languages for the sitemap",
 		responses: {
+			304: { description: "If-None-Match matches the current ETag" },
 			200: {
 				description: "Published pages",
 				content: { "application/json": { schema: PublishedPagesSchema } },

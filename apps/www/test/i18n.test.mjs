@@ -45,6 +45,24 @@ test("production locale routing", async (t) => {
 			locale === "en-US",
 		);
 	}
+	for (const resource of [
+		"navigation?locale=en-US",
+		"pages/resolve?path=/about&locale=en-US",
+		"pages/published",
+	]) {
+		const url = `${base}/_api_/www/v1/${resource}`;
+		const conditional = (tag) =>
+			fetch(url, { headers: { "If-None-Match": tag } });
+		const fresh = await conditional('"outdated"');
+		assert.equal(fresh.status, 200);
+		const tag = fresh.headers.get("etag");
+		assert.ok(tag);
+		await fresh.json();
+		const same = await conditional(tag);
+		assert.equal(same.status, 304);
+		assert.equal(same.headers.get("etag"), tag);
+		assert.equal(await same.text(), "");
+	}
 	const invalidMenu = await get("/_api_/www/v1/navigation");
 	assert.equal(invalidMenu.status, 400);
 	assert.deepEqual(await invalidMenu.json(), {
@@ -211,5 +229,5 @@ test("production locale routing", async (t) => {
 				: { code },
 		);
 	}
-	assert.equal((await get("/_api_/_www_/health", "zh-Hans-CN")).status, 200);
+	assert.equal((await get("/_api_/health", "zh-Hans-CN")).status, 200);
 });

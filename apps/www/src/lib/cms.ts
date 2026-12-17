@@ -8,15 +8,16 @@ import { routing } from "@project/i18n";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { API_URL } from "./api";
+import { fetchPublicCms } from "./public-cms";
 
 export const getNavigation = async (locale: string) => {
 	const url = new URL("/www/v1/navigation", API_URL);
 	url.searchParams.set("locale", locale);
-	const response = await fetch(url, { cache: "no-store" });
-	if (!response.ok) {
-		throw new Error(`CMS navigation response ${response.status}`);
+	const result = await fetchPublicCms(url, NavigationSchema);
+	if (!result.ok) {
+		throw new Error(`CMS navigation response ${result.response.status}`);
 	}
-	return NavigationSchema.parse(await response.json());
+	return result.data;
 };
 
 // Layout, metadata and page share one lookup per server render.
@@ -24,14 +25,15 @@ const lookup = cache(async (path: string, locale: string) => {
 	const url = new URL("/www/v1/pages/resolve", API_URL);
 	url.searchParams.set("path", path);
 	url.searchParams.set("locale", locale);
-	const res = await fetch(url, { cache: "no-store" });
-	if (res.status === 404) {
-		return PageErrorSchema.parse(await res.json());
+	const result = await fetchPublicCms(url, PageContentSchema);
+	if (result.ok) {
+		return result.data;
 	}
-	if (!res.ok) {
-		throw new Error(`CMS response ${res.status}`);
+	const { response } = result;
+	if (response.status === 404) {
+		return PageErrorSchema.parse(await response.json());
 	}
-	return PageContentSchema.parse(await res.json());
+	throw new Error(`CMS response ${response.status}`);
 });
 
 export type CmsParams = Promise<{ locale: string; slug: string[] }>;

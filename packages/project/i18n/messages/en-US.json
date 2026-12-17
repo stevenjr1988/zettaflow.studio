@@ -2,7 +2,6 @@
 	"skip": "Skip to main content",
 	"language": "Language",
 	"home": "Home",
-	"homeInstead": "Translation unavailable · Go to homepage",
 	"missing": "Page not found",
 	"translationMissing": "This page is not available in English. Please choose another language.",
 	"error": "Something went wrong",

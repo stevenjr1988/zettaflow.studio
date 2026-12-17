@@ -27,13 +27,7 @@ export const BrowserLanguageSelector = ({
 		const { path } = routing.split(url.pathname);
 		// biome-ignore lint/suspicious/noDocumentCookie: Persist synchronously before navigation, including on browsers without Cookie Store.
 		document.cookie = `${cookieName}=${locale.id}; Path=/; Max-Age=31536000; SameSite=Lax${url.protocol === "https:" ? "; Secure" : ""}`;
-		if (props.homeInstead?.localeIds.includes(id)) {
-			url.pathname = routing.href("/", locale);
-			url.search = "";
-			url.hash = "";
-		} else {
-			url.pathname = routing.href(path, locale);
-		}
+		url.pathname = routing.href(path, locale);
 		if (url.href !== window.location.href) {
 			navigate(`${url.pathname}${url.search}${url.hash}`);
 		}

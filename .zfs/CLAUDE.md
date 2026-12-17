@@ -87,21 +87,14 @@ native clients (mobile / desktop / game engines) ──Bearer──▶ api
 
 ### www routing rule
 
-Every route www serves lives under **`/_api_/`**:
+Browser API calls use `/_api_/*`. The Next catch-all at
+`apps/www/src/app/%5Fapi%5F/[...path]/route.ts` forwards them to Hono
+after stripping the prefix. Next treats an unencoded leading underscore as private.
+Health is served by Hono at `GET /health` (`/_api_/health` from the browser).
 
-| URL                          | Handled by           | Folder in `apps/www/src/app/`  |
-| ---------------------------- | -------------------- | ------------------------------ |
-| `/_api_/_www_/*`             | Next itself          | `%5Fapi%5F/%5Fwww%5F/…`        |
-| `/_api_/*` (everything else) | forwarded to the api | `%5Fapi%5F/[...path]/route.ts` |
-
-- Folder names use `%5F` for `_`. Next treats a folder starting with `_` as
-  private, meaning it never becomes a route. Code and URLs use the real `_`.
-- A specific folder always wins over the `[...path]` catch-all. The forwarder
-  returns 404 for any unknown `/_www_` path instead of passing it to the api,
-  so the api must never use paths starting with `/_www_`.
-- Health checks: the api answers `GET /health` (`ApiHealthSchema`, includes
-  the database status); www answers `GET /_api_/_www_/health`
-  (`WwwHealthSchema`). The home page shows both.
+www requests public CMS data directly from Hono and checks cached ETags
+on each server request. Hono never calls www. Language changes preserve the
+current path even when the destination translation is missing.
 
 ## Layout
 
@@ -246,7 +239,9 @@ Single app: `pnpm --filter @zfs/api <script>` / `pnpm --filter @zfs/www <script>
     `apps/api/.env` when present; real environment variables win.
     `DATABASE_URL` is optional (without it, `/health` reports
     `not-configured`).
-  - www: optional `API_URL` in `.env.local`.
+  - www: optional `API_URL` and `CMS_CACHE_MAX_MB` in `.env.local`.
+    The public CMS cache defaults to 64 MiB per instance and evicts the
+    least recently used entries first. Set the budget to 0 to disable it.
 - **Add an api endpoint:** define the Zod schema in `@project/contract`
   (limits in its `limits.ts`; give the schema
   `.meta({ id })` so it appears in the OpenAPI spec), register it with
