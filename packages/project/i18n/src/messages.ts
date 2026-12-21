@@ -1,6 +1,6 @@
+import ar from "../messages/ar-SA.json" with { type: "json" };
 import en from "../messages/en-US.json" with { type: "json" };
 import he from "../messages/he-IL.json" with { type: "json" };
-import ar from "../messages/ar-SA.json" with { type: "json" };
 import zh from "../messages/zh-Hans-CN.json" with { type: "json" };
 
 // import de from "../messages/de-DE.json" with { type: "json" };

@@ -1,4 +1,4 @@
-import { homeLocales, pageMetadata } from "@/lib/seo";
+import { homeLocales, pageMetadata } from "@/site";
 export const generateMetadata = async ({
 	params,
 }: {

@@ -1,8 +1,8 @@
 import { GMSI } from "@project/gmsi";
 import { cookieName, routing } from "@project/i18n";
+import { LanguageSelector, Link } from "@project/i18n-next/navigation";
 import { getTranslations } from "next-intl/server";
-import { LanguageSelector, Link } from "@/i18n/navigation";
-import { getNavigation } from "@/lib/cms";
+import { getNavigation } from "@/site";
 import project from "../../../../../../../project.json" with { type: "json" };
 
 const Header = async ({ params }: { params: Promise<{ locale: string }> }) => {

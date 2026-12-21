@@ -1,0 +1,29 @@
+{
+	"name": "@project/i18n-next",
+	"version": "0.0.0",
+	"private": true,
+	"license": "UNLICENSED",
+	"type": "module",
+	"exports": {
+		"./navigation": "./src/navigation.tsx",
+		"./request": "./src/request.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@project/i18n": "workspace:*",
+		"@zfs/i18n-next": "workspace:*",
+		"@zfs/i18n-react": "workspace:*"
+	},
+	"devDependencies": {
+		"@zfs/tsconfig": "workspace:*",
+		"typescript": "^7.0.2",
+		"@types/react": "^19.3.0"
+	},
+	"peerDependencies": {
+		"next": "^16",
+		"next-intl": "^4",
+		"react": "^19"
+	}
+}

@@ -23,13 +23,17 @@
 		"react-dom": "^19.3.1",
 		"react-hook-form": "^7.92.0",
 		"server-only": "^0.0.1",
-		"tailwind-merge": "^3.7.3",
-		"tailwind-variants": "^4.1.0",
 		"zod": "^4.6.7",
 		"@project/i18n": "workspace:*",
 		"@zfs/i18n-next": "workspace:*",
+		"@zfs/i18n-react": "workspace:*",
 		"next-intl": "^4.0.0",
-		"@zfs/i18n-react": "workspace:*"
+		"@project/i18n-next": "workspace:*",
+		"@project/api-client": "workspace:*",
+		"@zfs/ui": "workspace:*",
+		"@project/cms": "workspace:*",
+		"@zfs/seo": "workspace:*",
+		"@zfs/http-cache": "workspace:*"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "^4.3.5",

@@ -75,11 +75,17 @@ test("production locale routing", async (t) => {
 	assert.equal(aboutPage.linkTitle, "About");
 	assert.deepEqual(aboutPage.availableLocales, ["en-US", "he-IL"]);
 	const origin = `https://${project.prodDomain}`;
+	const homes = Object.fromEntries(
+		project.i18n.locales.map(({ id, prefix, display }) => [
+			display ?? new Intl.Locale(id).language,
+			id === project.i18n.defaultLocale ? "/" : `/${prefix}`,
+		]),
+	);
 	const xml = await (await get("/sitemap.xml", "he-IL")).text();
 	const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 	assert.deepEqual(
 		urls.sort(),
-		["/", "/zh", "/he", "/about", "/he/about", "/test"]
+		[...Object.values(homes), "/about", "/he/about", "/test"]
 			.map((path) => origin + path)
 			.sort(),
 	);
@@ -167,9 +173,7 @@ test("production locale routing", async (t) => {
 				});
 			} else {
 				checkSEO(body, path, {
-					en: "/",
-					he: "/he",
-					"zh-Hans": "/zh",
+					...homes,
 					"x-default": "/",
 				});
 			}

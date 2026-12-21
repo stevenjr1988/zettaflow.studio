@@ -1,6 +1,7 @@
+import type { CmsParams } from "@project/cms/next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { type CmsParams, resolvePage } from "@/lib/cms";
+import { resolvePage } from "@/site";
 
 // A missing path belongs to the parent locale's general 404 boundary.
 const PageLayout = async ({

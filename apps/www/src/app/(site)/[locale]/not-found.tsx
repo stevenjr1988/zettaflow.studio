@@ -1,6 +1,6 @@
 "use client";
+import { Link } from "@project/i18n-next/navigation";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 
 const NotFound = () => {
 	const t = useTranslations();

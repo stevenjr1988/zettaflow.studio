@@ -1,0 +1,21 @@
+{
+	"name": "@project/api-client",
+	"version": "0.0.0",
+	"private": true,
+	"license": "UNLICENSED",
+	"type": "module",
+	"exports": {
+		"./server": "./src/server.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"server-only": "^0.0.1"
+	},
+	"devDependencies": {
+		"@zfs/tsconfig": "workspace:*",
+		"typescript": "^7.0.2",
+		"@types/node": "^26.6.6"
+	}
+}

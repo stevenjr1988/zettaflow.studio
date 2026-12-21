@@ -1,6 +1,6 @@
+import type { CmsParams } from "@project/cms/next";
 import { notFound } from "next/navigation";
-import { type CmsParams, resolvePage } from "@/lib/cms";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, resolvePage } from "@/site";
 
 type Props = { params: CmsParams };
 export const generateMetadata = async ({ params }: Props) => {

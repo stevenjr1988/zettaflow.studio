@@ -255,6 +255,12 @@ importers:
       '@hookform/resolvers':
         specifier: ^7.0.9
         version: 7.0.9(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.1))(zod@4.6.7)
+      '@project/api-client':
+        specifier: workspace:*
+        version: link:../../packages/project/api-client
+      '@project/cms':
+        specifier: workspace:*
+        version: link:../../packages/project/cms
       '@project/contract':
         specifier: workspace:*
         version: link:../../packages/project/contract
@@ -264,15 +270,27 @@ importers:
       '@project/i18n':
         specifier: workspace:*
         version: link:../../packages/project/i18n
+      '@project/i18n-next':
+        specifier: workspace:*
+        version: link:../../packages/project/i18n-next
       '@zfs/contract':
         specifier: workspace:*
         version: link:../../packages/zfs/contract
+      '@zfs/http-cache':
+        specifier: workspace:*
+        version: link:../../packages/zfs/http-cache
       '@zfs/i18n-next':
         specifier: workspace:*
         version: link:../../packages/zfs/i18n-next
       '@zfs/i18n-react':
         specifier: workspace:*
         version: link:../../packages/zfs/i18n-react
+      '@zfs/seo':
+        specifier: workspace:*
+        version: link:../../packages/zfs/seo
+      '@zfs/ui':
+        specifier: workspace:*
+        version: link:../../packages/zfs/ui
       '@zfs/uswds':
         specifier: workspace:*
         version: link:../../packages/zfs/uswds
@@ -300,12 +318,6 @@ importers:
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
-      tailwind-merge:
-        specifier: ^3.7.3
-        version: 3.7.3
-      tailwind-variants:
-        specifier: ^4.1.0
-        version: 4.1.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -334,6 +346,56 @@ importers:
       tailwindcss-react-aria-components:
         specifier: ^2.2.0
         version: 2.2.0(tailwindcss@4.3.5)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
+  packages/project/api-client:
+    dependencies:
+      server-only:
+        specifier: ^0.0.1
+        version: 0.0.1
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../../zfs/tsconfig
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
+  packages/project/cms:
+    dependencies:
+      '@project/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@zfs/http-cache':
+        specifier: workspace:*
+        version: link:../../zfs/http-cache
+      '@zfs/i18n':
+        specifier: workspace:*
+        version: link:../../zfs/i18n
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../../zfs/tsconfig
+      next:
+        specifier: ^16.4.6
+        version: 16.4.6(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      server-only:
+        specifier: ^0.0.1
+        version: 0.0.1
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -379,11 +441,51 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/project/i18n-next:
+    dependencies:
+      '@project/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@zfs/i18n-next':
+        specifier: workspace:*
+        version: link:../../zfs/i18n-next
+      '@zfs/i18n-react':
+        specifier: workspace:*
+        version: link:../../zfs/i18n-react
+      next:
+        specifier: ^16
+        version: 16.4.6(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next-intl:
+        specifier: ^4
+        version: 4.17.3(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.6(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../../zfs/tsconfig
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/zfs/contract:
     dependencies:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+    devDependencies:
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
+  packages/zfs/http-cache:
     devDependencies:
       '@zfs/tsconfig':
         specifier: workspace:*
@@ -454,7 +556,48 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/zfs/seo:
+    dependencies:
+      '@zfs/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+    devDependencies:
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/zfs/tsconfig: {}
+
+  packages/zfs/ui:
+    dependencies:
+      react:
+        specifier: ^19
+        version: 19.3.1
+      react-aria-components:
+        specifier: ^1.23.0
+        version: 1.23.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tailwind-merge:
+        specifier: ^3.7.3
+        version: 3.7.3
+      tailwind-variants:
+        specifier: ^4.1.0
+        version: 4.1.0
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@zfs/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
 
   packages/zfs/uswds: {}
 

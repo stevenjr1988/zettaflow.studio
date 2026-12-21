@@ -10,13 +10,19 @@ const config: NextConfig = {
 	experimental: { optimisticRouting: false },
 	// Workspace packages ship TypeScript source.
 	transpilePackages: [
-		"@project/contract",
-		"@project/gmsi",
+		"@zfs/http-cache",
+		"@zfs/seo",
+		"@zfs/ui",
 		"@zfs/contract",
-		"@project/i18n",
 		"@zfs/i18n",
 		"@zfs/i18n-next",
 		"@zfs/i18n-react",
+		"@project/cms",
+		"@project/api-client",
+		"@project/i18n-next",
+		"@project/contract",
+		"@project/gmsi",
+		"@project/i18n",
 	],
 	// Next blocks dev assets for unknown hosts; this is the name Caddy forwards.
 	allowedDevOrigins: [project.devDomain, "192.168.*.*"],

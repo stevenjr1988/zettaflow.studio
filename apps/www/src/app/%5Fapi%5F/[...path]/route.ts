@@ -1,5 +1,5 @@
+import { API_URL, SESSION_COOKIE } from "@project/api-client/server";
 import type { NextRequest } from "next/server";
-import { API_URL, SESSION_COOKIE } from "@/lib/api";
 
 // Browser -> www /_api_/* (cookie) -> api (Bearer). The api never sees cookies;
 // www is just another client of it, like a mobile app or a game.

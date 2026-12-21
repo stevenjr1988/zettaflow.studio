@@ -1,0 +1,27 @@
+{
+	"name": "@zfs/ui",
+	"version": "0.0.0",
+	"private": true,
+	"license": "UNLICENSED",
+	"type": "module",
+	"exports": {
+		"./tailwind": "./src/tailwind.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"tailwind-merge": "^3.7.3",
+		"tailwind-variants": "^4.1.0"
+	},
+	"devDependencies": {
+		"@zfs/tsconfig": "workspace:*",
+		"typescript": "^7.0.2",
+		"@types/react": "^19.3.0"
+	},
+	"peerDependencies": {
+		"react": "^19",
+		"react-aria-components": "^1.23.0",
+		"tailwindcss": "^4"
+	}
+}
