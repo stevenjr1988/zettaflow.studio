@@ -9,7 +9,13 @@ export const DisplayNameSchema = boundedString(LIMITS.displayName).meta({
 });
 export type DisplayName = z.infer<typeof DisplayNameSchema>;
 
-export const USER_STATUSES = ["pending", "active", "suspended", "banned", "deleted"] as const;
+export const USER_STATUSES = [
+	"pending",
+	"active",
+	"suspended",
+	"banned",
+	"deleted",
+] as const;
 export const UserStatusSchema = z.enum(USER_STATUSES);
 export type UserStatus = z.infer<typeof UserStatusSchema>;
 

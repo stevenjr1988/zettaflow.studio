@@ -18,15 +18,33 @@ export const BrowserLanguageSelector = ({
 	...props
 }: Props) => {
 	const routing = createLocales(props.locales, defaultLocale);
-	const applyLanguage = (id: string) => {
+	const applyLanguage = async (id: string) => {
 		const locale = routing.find(id);
 		if (!locale) {
 			return;
 		}
 		const url = new URL(window.location.href);
 		const { path } = routing.split(url.pathname);
-		// biome-ignore lint/suspicious/noDocumentCookie: Persist synchronously before navigation, including on browsers without Cookie Store.
-		document.cookie = `${cookieName}=${locale.id}; Path=/; Max-Age=31536000; SameSite=Lax${url.protocol === "https:" ? "; Secure" : ""}`;
+
+		const maxAge = 365 * 24 * 60 * 60;
+		const writeFallback = () => {
+			// biome-ignore lint/suspicious/noDocumentCookie: Support browsers where Cookie Store is unavailable or rejects the write.
+			document.cookie = `${cookieName}=${locale.id}; Path=/; Max-Age=${maxAge}; SameSite=Lax${url.protocol === "https:" ? "; Secure" : ""}`;
+		};
+		if (window.cookieStore) {
+			await window.cookieStore
+				.set({
+					name: cookieName,
+					value: locale.id,
+					path: "/",
+					expires: Date.now() + maxAge * 1000,
+					sameSite: "lax",
+				})
+				.catch(writeFallback);
+		} else {
+			writeFallback();
+		}
+
 		url.pathname = routing.href(path, locale);
 		if (url.href !== window.location.href) {
 			navigate(`${url.pathname}${url.search}${url.hash}`);

@@ -1,0 +1,11 @@
+{
+	"skip": "Zum Hauptinhalt springen",
+	"language": "Sprache",
+	"home": "Startseite",
+	"missing": "Seite nicht gefunden",
+	"translationMissing": "Diese Seite ist auf Deutsch nicht verfügbar. Bitte wählen Sie eine andere Sprache.",
+	"error": "Etwas ist schiefgegangen",
+	"retry": "Erneut versuchen",
+	"loading": "Wird geladen...",
+	"currentLanguage": "Aktuelle Sprache"
+}

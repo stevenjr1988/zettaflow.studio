@@ -9,20 +9,21 @@
 	"i18n": {
 		"defaultLocale": "en-US",
 		"locales": [
-			{
-				"id": "en-US",
-				"prefix": "en"
-			},
-			{
-				"id": "zh-Hans-CN",
-				"prefix": "zh",
-				"aliases": ["zh-cn", "zh-hans"],
-				"display": "zh-Hans"
-			},
-			{
-				"id": "he-IL",
-				"prefix": "he"
-			}
+			{"id": "en-US", "prefix": "en"},
+			{ "id": "zh-Hans-CN", "prefix": "zh", "aliases": ["zh-cn", "zh-hans"], "display": "zh-Hans"},
+			{"id": "he-IL", "prefix": "he"},
+			{"id": "ar-SA", "prefix": "ar"}
+		],
+		"__omitted_locales__": [
+				{"id": "de-DE", "prefix": "de"},
+				{"id": "es-ES", "prefix": "es"},
+				{"id": "fr-FR", "prefix": "fr"},
+				{"id": "ja-JP", "prefix": "ja"},
+				{"id": "ko-KR", "prefix": "ko"},
+				{"id": "hi-IN", "prefix": "hi"},
+				{"id": "th-TH", "prefix": "th"},
+				{"id": "vi-VN", "prefix": "vi"},
+				{"id": "ru-RU", "prefix": "ru"}
 		]
 	}
 }

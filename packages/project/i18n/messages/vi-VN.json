@@ -1,0 +1,11 @@
+{
+	"skip": "Chuyển đến nội dung chính",
+	"language": "Ngôn ngữ",
+	"home": "Trang chủ",
+	"missing": "Không tìm thấy trang",
+	"translationMissing": "Trang này không có bản tiếng Việt. Vui lòng chọn ngôn ngữ khác.",
+	"error": "Đã xảy ra lỗi",
+	"retry": "Thử lại",
+	"loading": "Đang tải...",
+	"currentLanguage": "Ngôn ngữ hiện tại"
+}

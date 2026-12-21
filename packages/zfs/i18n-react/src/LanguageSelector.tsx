@@ -34,7 +34,7 @@ export const LanguageSelector = ({
 
 	return (
 		<MenuTrigger>
-			<Button className="data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-uswds-blue-40v outline-offset-2 forced-colors:outline-[Highlight] inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-uswds-gray-40 bg-uswds-gray-90 px-3 py-1 text-sm font-medium text-white data-hovered:bg-uswds-gray-70 data-pressed:border-uswds-mint-cool-20">
+			<Button className="data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-uswds-blue-40v outline-offset-2 forced-colors:outline-[Highlight] inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-uswds-gray-40 bg-uswds-gray-90 px-3 py-1 text-sm text-white data-hovered:bg-uswds-gray-70 data-pressed:border-uswds-mint-cool-20">
 				{languageIcon}
 				<span className="sr-only">{languageLabel}</span>
 				<span className="wrap-anywhere" lang={current.id} dir={current.dir}>
@@ -56,7 +56,7 @@ export const LanguageSelector = ({
 								textValue={label}
 								data-active={active || undefined}
 								onAction={() => onSelect(id)}
-								className="flex min-h-8 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-1 font-medium data-focus-visible:outline-solid data-active:bg-uswds-mint-cool-80 data-active:text-uswds-mint-cool-10 data-hovered:bg-uswds-gray-70 data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-uswds-mint-cool-20 forced-colors:data-focus-visible:outline-[Highlight]"
+								className="flex min-h-8 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-1 data-focus-visible:outline-solid data-active:bg-uswds-mint-cool-80 data-active:text-uswds-mint-cool-10 data-hovered:bg-uswds-gray-70 data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-uswds-mint-cool-20 forced-colors:data-focus-visible:outline-[Highlight]"
 							>
 								<span className="wrap-anywhere" lang={id} dir={dir}>
 									{label}
