@@ -1,0 +1,40 @@
+{
+  "name": "@cms-example/www",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1"
+  },
+  "dependencies": {
+    "@zfs/contracts": "workspace:*",
+    "@zfs/api-client": "workspace:*",
+    "@zfs/ui": "workspace:*",
+    "@zfs/uswds": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "next-intl": "catalog:",
+    "react-hook-form": "catalog:",
+    "@hookform/resolvers": "catalog:",
+    "zod": "catalog:",
+    "server-only": "catalog:",
+    "client-only": "catalog:",
+    "@zfs/next": "workspace:*",
+    "@zfs/i18n": "workspace:*",
+    "@zfs/seo": "workspace:*",
+    "@zfs/http-cache": "workspace:*",
+    "@cms-example/model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "postcss": "catalog:",
+    "tailwindcss-react-aria-components": "catalog:"
+  }
+}

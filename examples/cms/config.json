@@ -1,0 +1,25 @@
+{
+  "title": "CMS Example",
+  "i18n": {
+    "defaultLocale": "en-US",
+    "locales": [
+      {
+        "id": "en-US",
+        "prefix": "en"
+      },
+      {
+        "id": "zh-Hans-CN",
+        "prefix": "zh",
+        "aliases": ["zh-cn", "zh-hans"]
+      },
+      {
+        "id": "he-IL",
+        "prefix": "he"
+      },
+      {
+        "id": "ar-SA",
+        "prefix": "ar"
+      }
+    ]
+  }
+}

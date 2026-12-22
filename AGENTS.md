@@ -1,8 +1,5 @@
 # Repository instructions
 
-Before starting any task, read and follow [CLAUDE.md](CLAUDE.md) and the
-[shared skeleton rules](.zfs/CLAUDE.md) it imports. Both apply throughout
-this repository.
+Read [CLAUDE.md](CLAUDE.md) and the [shared ZFS rules](.zfs/CLAUDE.md) before editing this repository. Both apply to the entire workspace.
 
-Before writing Next.js code, also read [apps/www/AGENTS.md](apps/www/AGENTS.md)
-and the relevant bundled guides in `apps/www/node_modules/next/dist/docs/`.
+For Next.js changes, also read the relevant app's AGENTS.md and the relevant guides under its node_modules/next/dist/docs directory.

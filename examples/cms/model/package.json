@@ -1,0 +1,28 @@
+{
+  "name": "@cms-example/model",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "zod": "catalog:",
+    "@zfs/cms": "workspace:*",
+    "@zfs/http-cache": "workspace:*",
+    "react": "catalog:",
+    "server-only": "catalog:",
+    "@zfs/i18n": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/react": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./next": "./src/next.ts",
+    "./languages": "./src/languages.ts",
+    "./messages": "./src/messages.ts"
+  }
+}

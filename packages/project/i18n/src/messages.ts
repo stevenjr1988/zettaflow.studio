@@ -1,29 +1,22 @@
-import ar from "../messages/ar-SA.json" with { type: "json" };
-import en from "../messages/en-US.json" with { type: "json" };
-import he from "../messages/he-IL.json" with { type: "json" };
-import zh from "../messages/zh-Hans-CN.json" with { type: "json" };
+import { mergeMessages } from "@zfs/i18n";
+import { languages } from "./index";
 
-// import de from "../messages/de-DE.json" with { type: "json" };
-// import fr from "../messages/fr-FR.json" with { type: "json" };
-// import es from "../messages/es-ES.json" with { type: "json" };
-// import hi from "../messages/hi-IN.json" with { type: "json" };
-// import ja from "../messages/ja-JP.json" with { type: "json" };
-// import ko from "../messages/ko-KR.json" with { type: "json" };
-// import ru from "../messages/ru-RU.json" with { type: "json" };
-// import th from "../messages/th-TH.json" with { type: "json" };
-// import vi from "../messages/vi-VN.json" with { type: "json" };
-export const messages: Record<string, typeof en> = {
-	"en-US": en,
-	"he-IL": he,
-	"zh-Hans-CN": zh,
-	"ar-SA": ar,
-	// "de-DE": de,
-	// "es-ES": es,
-	// "fr-FR": fr,
-	// "ja-JP": ja,
-	// "ko-KR": ko,
-	// "hi-IN": hi,
-	// "th-TH": th,
-	// "vi-VN": vi,
-	// "ru-RU": ru,
+const load = async (id: string, app: "www" | "hub") => {
+  const common = (await import(`../locales/${id}/common.json`)).default;
+  const section =
+    app === "www"
+      ? (await import(`../locales/${id}/www/system.json`)).default
+      : (await import(`../locales/${id}/hub/system.json`)).default;
+  return { common, section };
+};
+export const messagesFor = async (id: string, app: "www" | "hub") => {
+  if (!languages.byId(id)) {
+    throw Error("Unsupported locale");
+  }
+  const base = await load(languages.defaultLocale, app);
+  const localized = id === languages.defaultLocale ? base : await load(id, app);
+  return {
+    common: mergeMessages(base.common, localized.common),
+    [app]: mergeMessages(base.section, localized.section),
+  };
 };

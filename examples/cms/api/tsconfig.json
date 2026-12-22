@@ -1,0 +1,5 @@
+{
+  "extends": "../../../packages/zfs/tsconfig.base.json",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

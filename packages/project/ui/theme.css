@@ -1,0 +1,4 @@
+:root {
+  --project-primary: var(--color-uswds-primary);
+  --project-primary-hover: var(--color-uswds-primary-dark);
+}

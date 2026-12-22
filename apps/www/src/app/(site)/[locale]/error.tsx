@@ -1,19 +1,12 @@
 "use client";
+import { Button } from "@zfs/ui";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
-
-const ErrorPage = ({ error, retry }: { error: unknown; retry: () => void }) => {
-	const t = useTranslations();
-	useEffect(() => {
-		console.error(error);
-	}, [error]);
-	return (
-		<main id="main">
-			<h1>{t("error")}</h1>
-			<button className="min-h-11 p-2" type="button" onClick={() => retry()}>
-				{t("retry")}
-			</button>
-		</main>
-	);
-};
-export default ErrorPage;
+export default function SiteError({ reset }: { reset: () => void }) {
+  const t = useTranslations("common");
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-20">
+      <h1 className="mb-6 text-3xl">{t("error")}</h1>
+      <Button onPress={reset}>{t("retry")}</Button>
+    </main>
+  );
+}

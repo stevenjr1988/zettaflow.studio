@@ -1,49 +1,40 @@
 {
-	"name": "@zfs/www",
-	"version": "0.0.0",
-	"private": true,
-	"license": "UNLICENSED",
-	"type": "module",
-	"scripts": {
-		"dev": "node ../../.zfs/next.mjs dev",
-		"build": "next build",
-		"start": "node ../../.zfs/next.mjs start",
-		"typecheck": "next typegen && tsc --noEmit"
-	},
-	"dependencies": {
-		"@hookform/resolvers": "^7.0.9",
-		"@project/contract": "workspace:*",
-		"@project/gmsi": "workspace:*",
-		"@zfs/contract": "workspace:*",
-		"@zfs/uswds": "workspace:*",
-		"client-only": "^0.0.1",
-		"next": "^16.4.6",
-		"react": "^19.3.1",
-		"react-aria-components": "^1.23.0",
-		"react-dom": "^19.3.1",
-		"react-hook-form": "^7.92.0",
-		"server-only": "^0.0.1",
-		"zod": "^4.6.7",
-		"@project/i18n": "workspace:*",
-		"@zfs/i18n-next": "workspace:*",
-		"@zfs/i18n-react": "workspace:*",
-		"next-intl": "^4.0.0",
-		"@project/i18n-next": "workspace:*",
-		"@project/api-client": "workspace:*",
-		"@zfs/ui": "workspace:*",
-		"@project/cms": "workspace:*",
-		"@zfs/seo": "workspace:*",
-		"@zfs/http-cache": "workspace:*"
-	},
-	"devDependencies": {
-		"@tailwindcss/postcss": "^4.3.5",
-		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
-		"@types/react-dom": "^19.3.0",
-		"@zfs/tsconfig": "workspace:*",
-		"postcss": "^8.5.33",
-		"tailwindcss": "^4.3.5",
-		"tailwindcss-react-aria-components": "^2.2.0",
-		"typescript": "^7.0.2"
-	}
+  "name": "@zettaflow/www",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000"
+  },
+  "dependencies": {
+    "@zfs/contracts": "workspace:*",
+    "@zfs/api-client": "workspace:*",
+    "@zfs/ui": "workspace:*",
+    "@zfs/uswds": "workspace:*",
+    "@project/i18n": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "next-intl": "catalog:",
+    "react-hook-form": "catalog:",
+    "@hookform/resolvers": "catalog:",
+    "zod": "catalog:",
+    "server-only": "catalog:",
+    "client-only": "catalog:",
+    "@zfs/next": "workspace:*",
+    "@zfs/i18n": "workspace:*",
+    "@zfs/seo": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "postcss": "catalog:",
+    "tailwindcss-react-aria-components": "catalog:"
+  }
 }

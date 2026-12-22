@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@zfs/uswds/theme";
+@plugin "tailwindcss-react-aria-components";
+@source "../../../../../packages/zfs/ui/src";

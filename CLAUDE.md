@@ -1,16 +1,9 @@
-# CLAUDE.md
-
 @.zfs/CLAUDE.md
 
-## This project
+# ZettaFlow Studio
 
-Skeleton rules and architecture are in `.zfs/CLAUDE.md`. Project notes go
-below the generated block.
+This repository is the public ZFS skeleton. Keep examples generic. Read project.json for project settings and README.md for setup and commands.
 
-<!-- zfs:project - written by `pnpm zfs:init` from project.json; don't edit by hand -->
-- **Project:** Zettaflow Studio (prefix `zfs`)
-- **Ports:** api 30010, www 30011, Drizzle Studio 30018, Postgres 30019 (`portBase` 30010).
-- **Database:** `zettaflowstudio` (role `zettaflowstudio`). Session cookie: `zfs_session`.
-- **Dev domains:** `zettaflow.studio.localhost` / `api.zettaflow.studio.localhost`.
-- **Prod domains:** `zettaflow.studio` / `api.zettaflow.studio`.
-<!-- /zfs:project -->
+The Hub is a separate application. Its purpose is independent of the CMS. The runnable CMS reference lives under `examples/cms/`. Keep its routes, database, editor and translations separate from all three project apps.
+
+Follow the shared rules for every change. Keep project-specific instructions in this file so they survive skeleton updates.

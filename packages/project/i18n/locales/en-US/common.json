@@ -1,0 +1,14 @@
+{
+  "online": "API connected",
+  "offline": "API unavailable",
+  "refresh": "Check connection",
+  "delete": "Delete",
+  "language": "Language",
+  "home": "Home",
+  "save": "Save",
+  "cancel": "Cancel",
+  "missing": "Page not found",
+  "untranslated": "This page is unavailable in this language.",
+  "error": "Something went wrong.",
+  "retry": "Try again"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Pages",
+  "token": "Editor token",
+  "open": "Open editor",
+  "new": "New page",
+  "locale": "Translation",
+  "heading": "Title",
+  "slug": "URL slug",
+  "content": "Content",
+  "seoTitle": "SEO title",
+  "seoDescription": "SEO description",
+  "save": "Save draft",
+  "publish": "Publish",
+  "draft": "Draft",
+  "published": "Published",
+  "saved": "Saved",
+  "unauthorized": "Check the access token",
+  "conflict": "That slug is already in use",
+  "error": "Could not save or load pages",
+  "hint": "Use letters, numbers and hyphens. Separate path segments with /.",
+  "logout": "Sign out",
+  "empty": "Select a page or create one."
+}

@@ -1,12 +1,14 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { homeLocales, pageMetadata } from "@/site";
-export const generateMetadata = async ({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}) => pageMetadata("/", (await params).locale, homeLocales);
-
-const Page = () => {
-	return <main id="main" className="flex-1 flex flex-col p-4 gap-4"></main>;
+export const generateMetadata = async () => {
+  return pageMetadata({ locale: await getLocale(), slug: "" }, homeLocales);
 };
-
-export default Page;
+const Home = async () => {
+  const t = await getTranslations("www");
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-12">
+      <h1 className="my-8 text-4xl font-semibold">{t("title")}</h1>
+    </main>
+  );
+};
+export default Home;

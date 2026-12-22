@@ -1,0 +1,33 @@
+{
+  "name": "@cms-example/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --alias:@zfs/api=../../../packages/zfs/api/src/index.ts --alias:@zfs/i18n=../../../packages/zfs/i18n/src/index.ts --alias:@zfs/cms=../../../packages/zfs/cms/src/index.ts --alias:@cms-example/model=../model/src --outfile=dist/index.js",
+    "start": "node dist/index.js",
+    "test": "tsx --test src/app.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "hono": "catalog:",
+    "@hono/node-server": "catalog:",
+    "@hono/zod-openapi": "catalog:",
+    "zod": "catalog:",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:",
+    "@zfs/api": "workspace:*",
+    "@scalar/hono-api-reference": "catalog:",
+    "@zfs/i18n": "workspace:*",
+    "@cms-example/model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "tsx": "catalog:",
+    "esbuild": "catalog:"
+  }
+}

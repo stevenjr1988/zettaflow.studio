@@ -1,134 +1,56 @@
-export type LocaleConfig = {
-	id: string;
-	prefix: string;
-	aliases?: readonly string[];
-	/** Language tag for the native name, e.g. zh-Hans instead of zh-Hans-CN. */
-	display?: string;
-	label?: string;
-	dir?: "ltr" | "rtl";
-};
-
-export type Locale = LocaleConfig & {
-	label: string;
-	dir: "ltr" | "rtl";
-};
-
-const nativeName = ({ id, display }: LocaleConfig, language: string) => {
-	if (!Intl.DisplayNames?.supportedLocalesOf(id).length) {
-		return id;
-	}
-	const names = new Intl.DisplayNames(id, {
-		type: "language",
-		fallback: "none",
-	});
-	return (display && names.of(display)) || names.of(language) || id;
-};
-
-const direction = (
-	locale: Intl.Locale & { textInfo?: { direction: "ltr" | "rtl" } },
-) => {
-	const dir = locale.getTextInfo?.().direction ?? locale.textInfo?.direction;
-	if (dir) {
-		return dir;
-	}
-	// Older browsers expose neither version of the text info API.
-	const script = locale.maximize().script;
-	return [
-		"Arab",
-		"Hebr",
-		"Thaa",
-		"Nkoo",
-		"Adlm",
-		"Rohg",
-		"Syrc",
-		"Samr",
-		"Mand",
-	].includes(script ?? "")
-		? "rtl"
-		: "ltr";
-};
-
-const resolveLocale = (config: LocaleConfig): Locale => {
-	const locale = new Intl.Locale(config.id);
-	return {
-		...config,
-		label: config.label ?? nativeName(config, locale.language),
-		dir: config.dir ?? direction(locale),
-	};
-};
-
-export const createLocales = (
-	configs: readonly LocaleConfig[],
-	defaultId: string,
-) => {
-	const locales = configs.map(resolveLocale);
-	const names = new Map<string, Locale>();
-	for (const locale of locales) {
-		if (
-			![locale.prefix, ...(locale.aliases ?? [])].every((name) =>
-				/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name),
-			) ||
-			(locale.dir !== "ltr" && locale.dir !== "rtl") ||
-			Intl.getCanonicalLocales(locale.id)[0] !== locale.id
-		) {
-			throw new Error(`Invalid locale configuration for ${locale.id}`);
-		}
-		for (const name of [locale.id, locale.prefix, ...(locale.aliases ?? [])]) {
-			const key = name.toLowerCase();
-			if (names.has(key) && names.get(key) !== locale) {
-				throw new Error(`Duplicate locale: ${key}`);
-			}
-			names.set(key, locale);
-		}
-	}
-	const find = (value?: string) =>
-		value ? names.get(value.toLowerCase()) : undefined;
-	const fallback = locales.find((locale) => locale.id === defaultId);
-	if (!fallback) {
-		throw new Error("Unsupported default locale");
-	}
-	const split = (pathname: string) => {
-		const segment = pathname.split("/")[1] ?? "";
-		const explicit = find(segment);
-		const path = explicit
-			? pathname.slice(1 + segment.length) || "/"
-			: pathname;
-		return { explicit, path };
-	};
-	const href = (path: string, locale: Locale, explicitDefault = false) => {
-		if (locale.id === fallback.id && !explicitDefault) {
-			return path;
-		}
-		return `/${locale.prefix}${path === "/" ? "" : path}`;
-	};
-	const resolve = (pathname: string, preference?: string) => {
-		const { explicit, path } = split(pathname);
-		const locale = explicit ?? find(preference) ?? fallback;
-		return {
-			locale,
-			path,
-			target: href(path, locale, Boolean(explicit)),
-			explicit: Boolean(explicit),
-		};
-	};
-	// Bare English routes use the internal ID. Explicit /en links must stay explicit
-	// even when the visitor has a different language saved.
-	const localizeHref = (url: string, segment: string, override?: string) => {
-		const end = url.search(/[?#]/);
-		const pathname = end < 0 ? url : url.slice(0, end);
-		const { explicit, path } = split(pathname);
-		const locale = override ? find(override) : (explicit ?? find(segment));
-		if (!locale) {
-			throw new Error(`Unknown locale: ${override ?? segment}`);
-		}
-		return (
-			href(
-				path,
-				locale,
-				Boolean(override || explicit || segment === fallback.prefix),
-			) + url.slice(pathname.length)
-		);
-	};
-	return { locales, fallback, find, split, href, resolve, localizeHref };
-};
-export type Locales = ReturnType<typeof createLocales>;
+type Entry = { id: string; prefix: string; aliases?: string[] };
+type Config = { defaultLocale: string; locales: Entry[] };
+export function createLocales(input: Config | boolean) {
+  if (input === true) throw Error("Configure locales or set i18n to false");
+  const { defaultLocale, locales } = input || {
+    defaultLocale: "en-US",
+    locales: [{ id: "en-US", prefix: "" }],
+  };
+  const prefixes = new Map<string, Entry>();
+  for (const item of locales) {
+    if (Intl.getCanonicalLocales(item.id)[0] !== item.id)
+      throw Error("Use canonical locale IDs");
+    for (const key of [item.prefix, ...(item.aliases ?? [])]) {
+      if (prefixes.has(key) || (input && !/^[a-z0-9-]+$/.test(key)))
+        throw Error("Invalid or duplicate locale prefix");
+      prefixes.set(key, item);
+    }
+  }
+  const byId = (id: string) => locales.find((l) => l.id === id);
+  if (
+    !byId(defaultLocale) ||
+    new Set(locales.map((l) => l.id)).size !== locales.length
+  )
+    throw Error("Invalid default or duplicate locale");
+  function href(locale: string, slug = "") {
+    const item = byId(locale);
+    if (!item) throw Error("Unsupported locale");
+    const first = slug.split("/")[0];
+    const explicit =
+      locale !== defaultLocale ||
+      prefixes.has(first.toLowerCase()) ||
+      ["api", "_next"].includes(first);
+    const path = slug.split("/").map(encodeURIComponent);
+    return `/${[explicit ? item.prefix : "", ...path].filter(Boolean).join("/")}`;
+  }
+  return {
+    defaultLocale,
+    locales,
+    byId,
+    href,
+    enabled: !!input,
+    resolve: (prefix: string) => prefixes.get(prefix.toLowerCase()),
+  };
+}
+export function direction(locale: string) {
+  const script = new Intl.Locale(locale).maximize().script;
+  return ["Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"].includes(script ?? "")
+    ? "rtl"
+    : "ltr";
+}
+export function mergeMessages(
+  base: Record<string, string>,
+  local: Record<string, string>,
+) {
+  return { ...base, ...local };
+}

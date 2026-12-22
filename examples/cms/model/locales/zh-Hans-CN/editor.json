@@ -1,0 +1,23 @@
+{
+  "title": "页面",
+  "token": "编辑令牌",
+  "open": "打开编辑器",
+  "new": "新建页面",
+  "locale": "翻译",
+  "heading": "标题",
+  "slug": "网址路径",
+  "content": "内容",
+  "seoTitle": "SEO 标题",
+  "seoDescription": "SEO 描述",
+  "save": "保存草稿",
+  "publish": "发布",
+  "draft": "草稿",
+  "published": "已发布",
+  "saved": "已保存",
+  "unauthorized": "请检查访问令牌",
+  "conflict": "该路径已被使用",
+  "error": "无法保存或加载页面",
+  "hint": "使用字母、数字和连字符，用 / 分隔路径。",
+  "logout": "退出",
+  "empty": "选择页面或新建页面。"
+}

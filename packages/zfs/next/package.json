@@ -1,0 +1,6 @@
+{
+  "name": "@zfs/next",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs"
+}
