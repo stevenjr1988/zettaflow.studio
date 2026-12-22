@@ -56,4 +56,4 @@ Use the pinned pnpm release, workspace catalog, strict 1,440-minute minimum rele
 
 Windows development uses portable PostgreSQL, standalone Caddy and Windows Terminal. Development offsets from portBase are API +0, website +1, Hub +2, example API +3, example website +4, Studio +8 and PostgreSQL +9. Production targets Node, PM2 and Nginx on Hetzner behind Cloudflare.
 
-Run `pnpm check`, `pnpm typecheck`, `pnpm test` and `pnpm build` as appropriate. Use `pnpm.cmd` when PowerShell blocks script shims. See README.md for integration tests and deployment settings.
+Run `pnpm check`, `pnpm typecheck`, `pnpm test` and `pnpm build` as appropriate. Use plain `pnpm` in all command examples. See README.md for integration tests and deployment settings.

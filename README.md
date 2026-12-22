@@ -2,16 +2,16 @@
 
 ## Windows development
 
-Use Node 26, pnpm 12.30.1 and Windows Terminal. Use pnpm.cmd in PowerShell. Run from the repository root. On a new checkout, edit project.json first or pass the desired settings as flags during initialization.
+Use Node 26, pnpm 12.30.1 and Windows Terminal. Run from the repository root. On a new checkout, edit project.json first or pass the desired settings as flags during initialization.
 
 ```powershell
-pnpm.cmd install --frozen-lockfile
-pnpm.cmd zfs:init --pgsql "C:\tools\pgsql" --caddy "C:\tools\caddy.exe"
-pnpm.cmd zfs:doctor
-pnpm.cmd dev
+pnpm install --frozen-lockfile
+pnpm zfs:init --pgsql "C:\tools\pgsql" --caddy "C:\tools\caddy.exe"
+pnpm zfs:doctor
+pnpm dev
 ```
 
-Supply a portable PostgreSQL 19 folder containing bin, lib and share. If caddy.exe and .tools/pgsql are already in place, run pnpm.cmd zfs:init without flags. The initializer accepts --title, --prefix, --database, --devDomain, --prodDomain, --portBase and --postgresMajor. Set the database identity before first initialization. The production domain is metadata. Adapt deployment templates separately.
+Supply a portable PostgreSQL 19 folder containing bin, lib and share. If caddy.exe and .tools/pgsql are already in place, run `pnpm zfs:init` without flags. The initializer accepts --title, --prefix, --database, --devDomain, --prodDomain, --portBase and --postgresMajor. Set the database identity before first initialization. The production domain is metadata. Adapt deployment templates separately.
 
 | Command          | Purpose                                                                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
